@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book publishing</title>
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'poppins',sans-serif;
+}
+body{
+    background: #1f242d;
+}
+#container{
+    width:90%;
+    padding:40px;
+    margin:100px auto;
+    display:flex;
+    flex-direction:row;
+    justify-content: center;
+}
+.box{
+    width:250px;
+    height:300px;
+    margin:0px 10px 30px 100px;
+    background:#fff;
+    transition: 1s;
+    border-radius:20px;
+    background-image:url(praboo.jpg);
+}
+.box:hover{
+    transform:scale(1.3);
+    background: #7cf03d;
+    z-index:2;
+    box-shadow: 2px 2px 2px #000;
+}
+.click
+{
+    position: relative;
+    left: 63px;
+    top: 250px;
+    background-color: #7cf03d;
+    height: 10px;
+    width: 200px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: black;
+}
+a{
+    color:#fff;
+    text-decoration:none;
+}
+.navbar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    padding:25px 9%;
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index:100;
+    visibility: hidden;
+    opacity: 0;
+    animation:show-content 1.5s linear forwards;
+}
+@keyframes show-content{
+    100%{
+        visibility: visible;
+        opacity:1;
+    }
+}
+.navbar .logo{
+    font-size:30px;
+    font-weight:700;
+}
+.navbar u1
+{
+    display:inline-block;
+    list-style:none;
+    display:flex;
+    }
+.navbar u1 li a
+{
+    margin-left:35px;
+    font-size:20px;
+    font-weight: 500;
+    transition:.5s;
+}
+.navbar u1 li:hover a,
+.navbar u1 li.active a{
+    color:#7cf03d;
+}
+.home{
+    display:flex;
+    align-items:center;
+    height:100vh;
+    padding:60px 9% 0;
+    color:#fff;
+}
+.home-info h1{
+    font-size:55px;
+}
+.home-info h2{
+    font-size:32px;
+    margin-top:-10px;
+}
+.home-info h2 span{
+    display:inline-block;
+    color:transparent;
+    -webkit-text-stroke: .7px#7cf03d;
+    animation:display-text 60s linear infinite;
+
+
+}
+@keyframes display-text{
+    25%,100%{
+        display:none;
+    }
+}
+.home-info p{
+    font-size:16px;
+    margin:10px 0 25px;
+}
+.home-info .btn-sci
+{
+    display: flex;
+    align-items: center;
+}
+.btn{
+    display: inline-block;
+    padding: 10px 30px;
+    background:#7cf03d;
+    border:2px solid #7cf03d;
+    border-radius: 40px;
+    box-shadow:0 0 10px #7cf03d;
+    font-size: 16px;
+    color:#1f242d;
+    font-weight: 600;
+    transition: .5s;
+}
+.btn:hover{
+    background:transparent;
+    color:#7cf03d;
+    box-shadow: none;
+}
+.home-info .btn-sci .btn-sci{
+    margin-left:20px;
+}
+.home-info .btn-sci .sci a
+{
+    display:inline-flex;
+    padding:8px;
+    border:2px solid #7cf03d;
+    border-radius:50%;
+    font-size: 20px;
+    color:#7cf03d;
+     margin:0 8px;
+    transition:.5s; 
+}
+.home-info .btn-sci .sci a:hover{
+    background:#7cf03d;
+    color:#1f242d;
+    box-shadow:0 0 10px #7cf03d;
+
+}
+.home-img .img-box
+{
+    position:relative;
+    width:32vw;
+    height:32vw;
+    
+    border-radius:50%;
+    padding:5px;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.home-img .img-box::before,
+.home-img .img-box::after
+
+{   content:'';
+    position: absolute;
+    width:500px;
+    height:500px;
+    background: conic-gradient( transparent,transparent,transparent,#7cf03d);
+}
+.home-img .img-box .img-item
+{
+    position:relative;
+    width:100%;
+    height:100%;
+    background:#1f242d;
+    border-radius:50%;
+    border:.1px solid #7cf03d;
+    display:flex;
+    justify-content:center;
+    z-index: 1;
+    overflow:hidden;
+
+}
+.home-img .img-box .img-item img{
+    position:absolute;
+    top:30px;
+    display:block;
+    width:85%;
+    object-fit:cover;
+    mix-blend-mode: lighten;
+}
+.bars-animation
+{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    z-index: -1;
+}
+.bars-animation .bar{
+    width:100%;
+    height:100%;
+    background: #1f242d;
+
+    transform:translateY(-100%);
+    animation: showbars .5s ease-in-out forwards;
+    animation-delay:calc(.1s *var(--i));
+}
+@keyframes show-bars
+{
+    100%{
+        transform: translateY(0%);
+    }
+}
+.contact{
+    min-height:100vh;
+    padding:50px;
+    text-align:center;
+}
+.contact of{
+    max-width:800px;
+    margin:0 auto;
+}
+.contact of h2{
+    font-sixe:36px;
+    margin-bottom:40px;
+    color:#7cf03d;
+}
+.contact-wrapper{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    grid-gap:30px;
+}
+.contact-form{
+    text-align:left;
+}
+.contact-form h3{
+    font-size:24px;
+    margin-bottom:20px;
+    color:#7cf03d;
+
+}
+.form-group{
+    margin-bottom:20px;
+}
+input,textarea{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    background-color:#fff;
+
+}
+input:focus,
+textarea:focus{
+    outline:none;
+    box-shadow:0 0 8px #fff;
+}
+button{
+    display:inline-block;
+    padding:12px 24px;
+    background-color:#7cf03d;
+    color:#fff;
+    border:none;
+    cursor: pointer;
+}
+button:hover{
+    background-color: #7cf03d;
+}
+.contact-info{
+    text-align:left;
+
+}
+.contact-info h3{
+    font-size:24px;
+    margin-bottom:20px;
+    color:#7cf03d;
+}
+.contact-info p{
+    margin-bottom: 10px;
+    color:#fff;
+}
+.contact-info i{
+    color:#7cf03d
+}
+@media screen and(max-width:768px){
+    .contact-info{
+padding:20px;
+    }
+}
+grid-template-columns:reeat()
+    </style>
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.css' integrity='sha512-tx5+1LWHez1QiaXlAyDwzdBTfDjX07GMapQoFTS74wkcPMsI3So0KYmFe6EHZjI8+eSG0ljBlAQc3PQ5BTaZtQ==' crossorigin='anonymous'/>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,regular,500,600,700,800,300italic,italic,500italic,600italic,700italic,800italic" rel="stylesheet" />
+</head>
+<body>
+    <div class="top-bar">
+        <div class="nav-item">
+            <i class="fa-brands fa-linkedin"></i>
+            <i class="fa-brands fa-x-twitter"></i>
+            <i class="fa-brands fa-youtube"></i>
+            <i class="fa-brands fa-instagram"></i>
+        </div>
+        <div class="logo">
+            <img src="./Logo.png" alt="Logo">
+        </div>
+        <div class="search-input">
+            <input type="search" name="" id=""> 
+            <button>SEARCH</button>
+        </div>
+    </div>
+    <nav class="nav-sticky">
+        <a href="#section-1">Home</a>
+        <a href="#section-3">About</a>
+        <a href="#section-4">New Releases</a>
+        <a href="#footer">Contact</a>
+    </nav>
+    <main>
+        <section class="section-1" id="section-1">
+            <div class="section-1-content">
+                <h1>Good books don't give up all their secrets at once</h1>
+                <p>A small river named Duden flows by their place and supplies it <br>
+                    with the necessary regelialia.</p>
+                <button class="view-btn">View All Books</button>
+                <button class="explore-btn">Explore Now</button>
+            </div>
+        </section>
+        <section class="section-2" id="section-2">
+            <div class="section-2-content">
+                <h2>75463</h2>
+                <p>Active Readers</p>
+            </div>
+            <div class="section-2-content">
+                <h2>3040</h2>
+                <p>Total Pages</p>
+            </div>
+            <div class="section-2-content">
+                <h2>283</h2>
+                <p>Cup of coffee</p>
+            </div>
+            <div class="section-2-content">
+                <h2>14500</h2>
+                <p>Facebook fans</p>
+            </div>
+        </section>
+        <section class="section-3" id="section-3">
+            <img src="./about-img.webp" alt="About-img">
+            <div class="section-3-content">
+                <span>WELCOME TO PUBLISHING COMPANY</span>
+                <h2>Publishing Company
+                    Created By Authors</h2>
+                <p>A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. <br> On her way she met a copy. The copy warned the Little Blind Text, that where it came from it would have been rewritten a thousand times and everything that was left from its origin would be the word "and" and the Little Blind Text should turn around and return to its own, safe country.</p>
+                <button>View All Our Authors</button>
+            </div>
+        </section>
+        <section class="section-4" id="section-4">
+            <span>Books</span>
+            <h2>New Release</h2>
+            <div class="books-main-div">
+                <div class="book-div">
+                    <img src="./book-1.webp" alt="book-content">
+                    <div class="book-content">
+                        <span>$12.00</span>
+                        <h3>You are your only limit</h3>
+                        <p>By John Nathan Muller</p>
+                    </div>
+                </div>
+                <div class="book-div">
+                    <img src="./book-2.webp" alt="book-content">
+                    <div class="book-content">
+                        <span>$8.00</span>
+                        <h3>101 Essays That Will Change The Way Your Thinks</h3>
+                        <p>By John Nathan Muller</p>
+                    </div>
+                </div>
+                <div class="book-div">
+                    <img src="./book-3.webp" alt="book-content">
+                    <div class="book-content">
+                        <span>$12.00</span>
+                        <h3>Your Soul Is A River</h3>
+                        <p>By John Nathan Muller</p>
+                    </div>
+                </div>
+            </div>
+            <div class="books-main-div">
+                <div class="book-div">
+                    <img src="./book-4.webp" alt="book-content">
+                    <div class="book-content">
+                        <span>$9.00</span>
+                        <h3>All The Letters I Should Have Sent</h3>
+                        <p>By John Nathan Muller</p>
+                    </div>
+                </div>
+                <div class="book-div">
+                    <img src="./book-5.webp" alt="book-content">
+                    <div class="book-content">
+                        <span>$20.00</span>
+                        <h3>Happy</h3>
+                        <p>By John Nathan Muller</p>
+                    </div>
+                </div>
+                <div class="book-div">
+                    <img src="./book-6.webp" alt="book-content">
+                    <div class="book-content">
+                        <span>$12.00</span>
+                        <h3>Milk & Happy</h3>
+                        <p>By John Nathan Muller</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer" id="footer">
+        <div class="footer-box">
+            <h4>Contact</h4>
+            <p>Far far away, behind the word mountains, <br>
+                far from the countries.</p>
+                <div class="icon-div">
+                    <i class="fa-brands fa-x-twitter"></i>
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+        </div>
+        <div class="footer-box footer-box-2">
+            <h4>Company</h4>
+            <a href="#section-1">Home</a>
+        <a href="#section-3">About</a>
+        <a href="#section-4">New Releases</a>
+        <a href="#footer">Contact</a>
+        </div>
+        <div class="footer-box footer-box-3">
+            <h4>Have questions</h4>
+            <p><i class="fa-solid fa-location-dot"></i> &nbsp; 1/78 LF Road,Theni, TamilNadu, India</p>
+            <p><i class="fa-solid fa-phone"></i> &nbsp;+91 9363231967</p>
+        </div>
+        <p class="copyright-txt">Copyright &copy;2025 All rights reserved | R.Mariyappa Prabu</p>
+    </footer>
+</body>
+</html>
